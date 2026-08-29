@@ -1,0 +1,3521 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>مارک | امتیازشمار</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&family=Lalezar&display=swap" rel="stylesheet">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+
+:root{
+
+  /* =========================================================
+     GREEN THEME
+     ========================================================= */
+
+  --bg-top:#164a3a;
+  --bg-main:#0d3b2e;
+  --bg-bottom:#0a2e24;
+
+  --board-edge:#6b3e1f;
+  --board-edge-dark:#4a2a15;
+
+  --surface:#124635;
+  --surface-2:#0c3326;
+  --surface-soft:rgba(255,255,255,.055);
+
+  --cream:#f3ead9;
+  --cream-dim:#d9cbae;
+
+  --accent:#d4af37;
+  --accent-bright:#ffd85e;
+  --accent-soft:rgba(212,175,55,.25);
+  --accent-glow:rgba(255,216,94,.55);
+
+  --danger:#c1443a;
+  --danger-light:#e07a70;
+
+  --text:#f3ead9;
+  --text-dim:#d9cbae;
+  --ink:#1f2a24;
+
+  --card:#fbf6ea;
+  --card-bottom:#efe4cc;
+  --card-text:#1f2a24;
+
+  --modal:#fbf6ea;
+  --modal-bottom:#e9dcb9;
+  --modal-text:#4a4234;
+  --modal-title:#7a5b12;
+
+  --button:#f3ead9;
+  --button-bottom:#d9cbae;
+  --button-text:#1f2a24;
+
+  --input-border:rgba(243,234,217,.35);
+
+  --pattern-opacity:.05;
+
+  --overlay:rgba(4,16,12,.78);
+
+  --shadow:rgba(0,0,0,.45);
+  --shadow-heavy:rgba(0,0,0,.6);
+
+  --red:#c1443a;
+}
+
+
+/* =========================================================
+   BLUE THEME
+   ========================================================= */
+
+[data-theme="blue"]{
+
+  --bg-top:#1d5478;
+  --bg-main:#0f2b4a;
+  --bg-bottom:#081827;
+
+  --board-edge:#285d80;
+  --board-edge-dark:#12344a;
+
+  --surface:#164663;
+  --surface-2:#0c3047;
+  --surface-soft:rgba(255,255,255,.065);
+
+  --cream:#e6f3fb;
+  --cream-dim:#aac9dd;
+
+  --accent:#4a90d9;
+  --accent-bright:#72c0ff;
+  --accent-soft:rgba(74,144,217,.28);
+  --accent-glow:rgba(107,184,255,.6);
+
+  --danger:#c84c43;
+  --danger-light:#e47b72;
+
+  --text:#e6f3fb;
+  --text-dim:#aac9dd;
+  --ink:#0b1c2b;
+
+  --card:#f0f7fb;
+  --card-bottom:#d9eaf4;
+  --card-text:#102638;
+
+  --modal:#f0f7fb;
+  --modal-bottom:#d9eaf4;
+  --modal-text:#344c5c;
+  --modal-title:#27659b;
+
+  --button:#e6f3fb;
+  --button-bottom:#c5dce9;
+  --button-text:#102638;
+
+  --input-border:rgba(230,243,251,.4);
+
+  --pattern-opacity:.045;
+
+  --overlay:rgba(3,13,25,.82);
+
+  --shadow:rgba(0,0,0,.5);
+  --shadow-heavy:rgba(0,0,0,.68);
+
+  --red:#c84c43;
+}
+
+
+/* =========================================================
+   GOLD / BLACK THEME
+   ========================================================= */
+
+[data-theme="gold"]{
+
+  --bg-top:#554019;
+  --bg-main:#1e1a12;
+  --bg-bottom:#0c0a07;
+
+  --board-edge:#80611f;
+  --board-edge-dark:#4d3a12;
+
+  --surface:#332a16;
+  --surface-2:#1b160c;
+  --surface-soft:rgba(255,255,255,.045);
+
+  --cream:#f7efd8;
+  --cream-dim:#cdbd92;
+
+  --accent:#d4af37;
+  --accent-bright:#ffe17a;
+  --accent-soft:rgba(212,175,55,.3);
+  --accent-glow:rgba(255,216,94,.62);
+
+  --danger:#b33a30;
+  --danger-light:#d8665d;
+
+  --text:#f7efd8;
+  --text-dim:#cdbd92;
+  --ink:#16120a;
+
+  --card:#fbf4df;
+  --card-bottom:#e5d6ad;
+  --card-text:#211b0d;
+
+  --modal:#fbf4df;
+  --modal-bottom:#e5d6ad;
+  --modal-text:#51452c;
+  --modal-title:#80621a;
+
+  --button:#f7efd8;
+  --button-bottom:#d7c28d;
+  --button-text:#211b0d;
+
+  --input-border:rgba(247,239,216,.32);
+
+  --pattern-opacity:.035;
+
+  --overlay:rgba(8,6,3,.86);
+
+  --shadow:rgba(0,0,0,.58);
+  --shadow-heavy:rgba(0,0,0,.78);
+
+  --red:#b33a30;
+}
+
+
+/* =========================================================
+   BASE
+   ========================================================= */
+
+*{
+  box-sizing:border-box;
+}
+
+html,
+body{
+  margin:0;
+  padding:0;
+}
+
+body{
+
+  min-height:100vh;
+
+  font-family:'Vazirmatn',sans-serif;
+
+  background:
+    radial-gradient(
+      ellipse at 50% -12%,
+      var(--bg-top) 0%,
+      var(--bg-main) 46%,
+      var(--bg-bottom) 100%
+    );
+
+  color:var(--text);
+
+  position:relative;
+
+  overflow-x:hidden;
+
+  padding:28px 14px 60px;
+
+  transition:
+    background .45s ease,
+    color .3s ease;
+}
+
+
+/* =========================================================
+   BACKGROUND PATTERN
+   ========================================================= */
+
+body::before{
+
+  content:"";
+
+  position:fixed;
+
+  inset:0;
+
+  pointer-events:none;
+
+  opacity:var(--pattern-opacity);
+
+  background-image:
+
+    repeating-linear-gradient(
+      45deg,
+      transparent 0 60px,
+      rgba(255,255,255,.4) 60px 61px
+    ),
+
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0 60px,
+      rgba(255,255,255,.4) 60px 61px
+    );
+
+  z-index:0;
+
+  transition:opacity .4s ease;
+}
+
+
+/* =========================================================
+   BACKGROUND SUITS
+   ========================================================= */
+
+.suits-bg{
+
+  position:fixed;
+
+  inset:0;
+
+  z-index:0;
+
+  pointer-events:none;
+
+  overflow:hidden;
+}
+
+.suits-bg span{
+
+  position:absolute;
+
+  font-size:64px;
+
+  color:rgba(255,255,255,.035);
+
+  user-select:none;
+
+  transition:color .4s ease;
+}
+
+
+/* =========================================================
+   WRAPPER
+   ========================================================= */
+
+.wrap{
+
+  max-width:920px;
+
+  margin:0 auto;
+
+  position:relative;
+
+  z-index:1;
+}
+
+
+/* =========================================================
+   HEADER
+   ========================================================= */
+
+header{
+
+  text-align:center;
+
+  margin-bottom:14px;
+}
+
+.logo-row{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  gap:14px;
+
+  margin-bottom:2px;
+}
+
+.logo-row .suit{
+
+  font-size:26px;
+
+  line-height:1;
+
+  transform:translateY(2px);
+
+  transition:color .35s ease;
+}
+
+.suit.spade,
+.suit.club{
+
+  color:var(--text);
+}
+
+.suit.heart,
+.suit.diamond{
+
+  color:var(--red);
+}
+
+h1{
+
+  font-family:'Lalezar',sans-serif;
+
+  font-weight:400;
+
+  font-size:56px;
+
+  margin:0;
+
+  letter-spacing:2px;
+
+  color:var(--accent-bright);
+
+  text-shadow:
+    0 2px 0 rgba(0,0,0,.3),
+    0 6px 18px rgba(0,0,0,.5);
+
+  transition:
+    color .35s ease,
+    text-shadow .35s ease;
+}
+
+
+/* =========================================================
+   TOP CONTROLS
+   ========================================================= */
+
+.top-controls{
+
+  display:flex;
+
+  justify-content:center;
+
+  gap:12px;
+
+  margin-bottom:18px;
+
+  flex-wrap:wrap;
+}
+
+
+/* =========================================================
+   BOARD
+   ========================================================= */
+
+.board{
+
+  background:
+
+    linear-gradient(
+      180deg,
+      var(--board-edge) 0%,
+      var(--board-edge-dark) 100%
+    );
+
+  border-radius:26px;
+
+  padding:10px;
+
+  box-shadow:
+
+    0 20px 50px var(--shadow),
+
+    inset 0 0 0 2px var(--accent-soft);
+
+  transition:
+
+    background .45s ease,
+    box-shadow .45s ease;
+}
+
+
+.board-inner{
+
+  background:
+
+    radial-gradient(
+      ellipse at 50% 0%,
+      var(--surface) 0%,
+      var(--bg-main) 60%,
+      var(--bg-bottom) 100%
+    );
+
+  border-radius:20px;
+
+  padding:20px 16px 24px;
+
+  box-shadow:
+
+    inset 0 0 40px rgba(0,0,0,.5),
+
+    inset 0 0 0 1px var(--accent-soft);
+
+  transition:
+
+    background .45s ease,
+    box-shadow .45s ease;
+}
+
+
+/* =========================================================
+   TEAM HEADER
+   ========================================================= */
+
+.team-headers{
+
+  display:grid;
+
+  grid-template-columns:1fr 96px 1fr;
+
+  gap:10px;
+
+  margin-bottom:14px;
+}
+
+
+.team-head{
+
+  text-align:center;
+
+  padding:12px 8px 14px;
+
+  border-radius:14px;
+
+  background:
+
+    linear-gradient(
+      180deg,
+      var(--surface-soft),
+      rgba(0,0,0,.04)
+    );
+
+  border:1px solid var(--accent-soft);
+
+  position:relative;
+
+  transition:
+
+    box-shadow .4s ease,
+    border-color .4s ease,
+    background .4s ease;
+}
+
+
+.team-head.leading{
+
+  border-color:var(--accent-bright);
+
+  box-shadow:
+
+    0 0 22px var(--accent-glow),
+
+    inset 0 0 18px var(--accent-soft);
+}
+
+
+.team-stats{
+
+  display:flex;
+
+  justify-content:center;
+
+  gap:8px;
+
+  margin-bottom:10px;
+
+  flex-wrap:wrap;
+}
+
+
+.stat-pill{
+
+  background:rgba(0,0,0,.28);
+
+  border:1px solid var(--accent-soft);
+
+  border-radius:12px;
+
+  padding:5px 10px 6px;
+
+  min-width:58px;
+
+  transition:
+    background .35s ease,
+    border-color .35s ease;
+}
+
+
+.stat-cap{
+
+  display:block;
+
+  font-size:9.5px;
+
+  color:var(--text-dim);
+
+  letter-spacing:.3px;
+
+  margin-bottom:1px;
+}
+
+
+.stat-num{
+
+  display:block;
+
+  font-size:20px;
+
+  font-weight:800;
+
+  color:var(--accent-bright);
+
+  line-height:1.1;
+
+  direction:ltr;
+
+  transition:color .35s ease;
+}
+
+
+.stat-num .paren{
+
+  font-size:13px;
+
+  font-weight:600;
+
+  color:var(--text-dim);
+}
+
+
+.team-name{
+
+  width:100%;
+
+  background:transparent;
+
+  border:none;
+
+  border-bottom:1.5px dashed var(--input-border);
+
+  color:var(--text);
+
+  font-family:'Vazirmatn',sans-serif;
+
+  font-weight:800;
+
+  font-size:19px;
+
+  text-align:center;
+
+  padding:4px 2px 6px;
+
+  outline:none;
+
+  transition:
+
+    border-color .2s ease,
+    color .3s ease;
+}
+
+
+.team-name:focus{
+
+  border-color:var(--accent-bright);
+}
+
+.team-name::placeholder{
+
+  color:var(--text-dim);
+}
+
+
+/* =========================================================
+   READ HEADER
+   ========================================================= */
+
+.read-head{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  color:var(--text-dim);
+
+  font-size:12.5px;
+
+  font-weight:600;
+
+  letter-spacing:.5px;
+}
+
+
+/* =========================================================
+   HANDS
+   ========================================================= */
+
+.hands{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:8px;
+}
+
+
+.hand-row{
+
+  display:grid;
+
+  grid-template-columns:1fr 96px 1fr;
+
+  gap:10px;
+
+  align-items:center;
+
+  opacity:0;
+
+  transform:
+    translateY(-26px)
+    rotate(-3deg);
+
+  animation:
+    deal .45s cubic-bezier(.2,.9,.3,1.2)
+    forwards;
+
+  position:relative;
+}
+
+
+@keyframes deal{
+
+  to{
+
+    opacity:1;
+
+    transform:
+      translateY(0)
+      rotate(0);
+  }
+}
+
+
+/* =========================================================
+   SCORE CARD
+   ========================================================= */
+
+.cell{
+
+  position:relative;
+
+  background:
+
+    linear-gradient(
+      180deg,
+      var(--card),
+      var(--card-bottom)
+    );
+
+  border-radius:10px;
+
+  box-shadow:
+
+    0 3px 0 rgba(0,0,0,.25),
+
+    inset 0 0 0 1px
+    rgba(255,255,255,.5);
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  transition:
+
+    background .4s ease,
+    box-shadow .4s ease;
+}
+
+
+.cell::before,
+.cell::after{
+
+  content:"♠";
+
+  position:absolute;
+
+  font-size:11px;
+
+  color:rgba(26,26,26,.18);
+}
+
+
+.cell::before{
+
+  top:4px;
+
+  right:6px;
+}
+
+
+.cell::after{
+
+  bottom:4px;
+
+  left:6px;
+
+  transform:rotate(180deg);
+}
+
+
+.score-input{
+
+  width:100%;
+
+  background:transparent;
+
+  border:none;
+
+  outline:none;
+
+  text-align:center;
+
+  font-family:'Vazirmatn',sans-serif;
+
+  font-weight:800;
+
+  font-size:20px;
+
+  color:var(--card-text);
+
+  padding:12px 4px;
+
+  direction:ltr;
+
+  -moz-appearance:textfield;
+}
+
+
+.score-input::-webkit-outer-spin-button,
+.score-input::-webkit-inner-spin-button{
+
+  -webkit-appearance:none;
+
+  margin:0;
+}
+
+
+.score-input::placeholder{
+
+  color:#9a8c6f;
+
+  font-weight:500;
+
+  font-size:14px;
+}
+
+
+.score-input:disabled{
+
+  color:#8a7f68;
+
+  background:rgba(0,0,0,.03);
+}
+
+
+/* =========================================================
+   READ CELL
+   ========================================================= */
+
+.read-cell{
+
+  background:
+
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--surface) 70%, transparent),
+      color-mix(in srgb, var(--surface-2) 75%, transparent)
+    );
+
+  box-shadow:
+
+    inset 0 0 0 1px var(--accent-soft);
+}
+
+
+.read-cell::before,
+.read-cell::after{
+
+  color:var(--accent-soft);
+}
+
+
+.read-cell input{
+
+  color:var(--text);
+
+  font-size:15px;
+
+  font-weight:600;
+}
+
+
+.read-cell input::placeholder{
+
+  color:var(--text-dim);
+}
+
+
+/* =========================================================
+   HAND INDEX
+   ========================================================= */
+
+.hand-index{
+
+  position:absolute;
+
+  top:-9px;
+
+  right:50%;
+
+  transform:translateX(50%);
+
+  font-size:10px;
+
+  background:var(--board-edge-dark);
+
+  color:var(--accent-bright);
+
+  border:1px solid var(--accent-soft);
+
+  border-radius:999px;
+
+  padding:1px 8px;
+
+  z-index:2;
+
+  direction:ltr;
+
+  transition:
+
+    background .4s ease,
+    color .4s ease,
+    border-color .4s ease;
+}
+
+
+/* =========================================================
+   SHELEM
+   ========================================================= */
+
+.hand-row.shelem .cell.filled{
+
+  background:
+
+    linear-gradient(
+      180deg,
+      #fff3c9,
+      var(--accent-bright)
+    );
+
+  box-shadow:
+
+    0 0 0 2px var(--accent-bright),
+
+    0 0 22px var(--accent-glow),
+
+    0 3px 0 rgba(0,0,0,.25);
+
+  animation:
+    shelem-pulse 1.4s ease-in-out infinite;
+}
+
+
+@keyframes shelem-pulse{
+
+  0%,100%{
+
+    box-shadow:
+
+      0 0 0 2px var(--accent-bright),
+
+      0 0 14px var(--accent-glow),
+
+      0 3px 0 rgba(0,0,0,.25);
+  }
+
+  50%{
+
+    box-shadow:
+
+      0 0 0 2px var(--accent-bright),
+
+      0 0 30px var(--accent-glow),
+
+      0 3px 0 rgba(0,0,0,.25);
+  }
+}
+
+
+.shelem-tag{
+
+  position:absolute;
+
+  top:-9px;
+
+  left:8px;
+
+  font-size:10px;
+
+  font-weight:800;
+
+  background:var(--danger);
+
+  color:#fff;
+
+  padding:1px 8px;
+
+  border-radius:999px;
+
+  box-shadow:
+    0 2px 6px rgba(0,0,0,.4);
+
+  z-index:2;
+}
+
+
+.cell.zero .score-input{
+
+  color:#a48f5a;
+}
+
+
+/* =========================================================
+   BUTTONS
+   ========================================================= */
+
+.btn{
+
+  font-family:'Vazirmatn',sans-serif;
+
+  font-weight:700;
+
+  font-size:14px;
+
+  color:var(--button-text);
+
+  background:
+
+    linear-gradient(
+      180deg,
+      var(--button),
+      var(--button-bottom)
+    );
+
+  border:1px solid rgba(0,0,0,.15);
+
+  border-radius:12px;
+
+  padding:11px 26px;
+
+  cursor:pointer;
+
+  box-shadow:
+    0 4px 0 rgba(0,0,0,.3);
+
+  transition:
+
+    transform .12s ease,
+    box-shadow .12s ease,
+    background .35s ease,
+    color .35s ease;
+}
+
+
+.btn:hover{
+
+  transform:translateY(-1px);
+
+  box-shadow:
+    0 5px 0 rgba(0,0,0,.3);
+}
+
+
+.btn:active{
+
+  transform:translateY(3px);
+
+  box-shadow:
+    0 1px 0 rgba(0,0,0,.3);
+}
+
+
+.btn.ghost{
+
+  background:transparent;
+
+  color:var(--text);
+
+  border:1px solid var(--input-border);
+
+  box-shadow:none;
+}
+
+
+.btn.ghost:hover{
+
+  background:var(--surface-soft);
+}
+
+
+.btn.danger{
+
+  background:
+
+    linear-gradient(
+      180deg,
+      var(--danger-light),
+      var(--danger)
+    );
+
+  color:#fff;
+}
+
+
+.controls-row{
+
+  display:flex;
+
+  gap:10px;
+
+  justify-content:center;
+
+  margin-top:20px;
+
+  flex-wrap:wrap;
+}
+
+
+/* =========================================================
+   OVERLAY
+   ========================================================= */
+
+.overlay{
+
+  position:fixed;
+
+  inset:0;
+
+  background:var(--overlay);
+
+  backdrop-filter:blur(4px);
+
+  -webkit-backdrop-filter:blur(4px);
+
+  display:none;
+
+  align-items:center;
+
+  justify-content:center;
+
+  z-index:50;
+
+  padding:20px;
+
+  transition:
+    background .4s ease;
+}
+
+
+.overlay.show{
+
+  display:flex;
+}
+
+
+/* =========================================================
+   MODAL CARDS
+   ========================================================= */
+
+.win-card,
+.confirm-card{
+
+  background:
+
+    linear-gradient(
+      180deg,
+      var(--modal),
+      var(--modal-bottom)
+    );
+
+  border-radius:22px;
+
+  padding:32px 28px 26px;
+
+  text-align:center;
+
+  max-width:380px;
+
+  width:100%;
+
+  position:relative;
+
+  box-shadow:
+
+    0 30px 70px var(--shadow-heavy),
+
+    0 0 0 3px var(--accent-bright);
+
+  animation:
+    pop .5s cubic-bezier(.2,.9,.3,1.3);
+
+  transition:
+
+    background .4s ease,
+    box-shadow .4s ease;
+}
+
+
+@keyframes pop{
+
+  0%{
+
+    transform:
+      scale(.6)
+      rotate(-6deg);
+
+    opacity:0;
+  }
+
+  100%{
+
+    transform:
+      scale(1)
+      rotate(0);
+
+    opacity:1;
+  }
+}
+
+
+.win-suits{
+
+  font-size:30px;
+
+  color:var(--red);
+
+  margin-bottom:6px;
+
+  letter-spacing:8px;
+}
+
+
+.win-card h2,
+.confirm-card h2{
+
+  font-family:'Lalezar',sans-serif;
+
+  font-weight:400;
+
+  font-size:28px;
+
+  color:var(--modal-title);
+
+  margin:0 0 6px;
+}
+
+
+.win-card .win-name{
+
+  font-size:24px;
+
+  font-weight:800;
+
+  color:var(--card-text);
+
+  margin-bottom:4px;
+}
+
+
+.win-card .win-score{
+
+  font-size:15px;
+
+  color:var(--modal-text);
+
+  margin-bottom:22px;
+
+  direction:ltr;
+}
+
+
+.confirm-card p{
+
+  font-size:14.5px;
+
+  color:var(--modal-text);
+
+  margin:0 0 22px;
+
+  line-height:1.9;
+}
+
+
+.stack-btns{
+
+  display:flex;
+
+  flex-direction:column;
+
+  gap:10px;
+}
+
+
+.stack-btns .btn{
+
+  width:100%;
+}
+
+
+.row-btns{
+
+  display:flex;
+
+  gap:10px;
+}
+
+
+.row-btns .btn{
+
+  flex:1;
+}
+
+
+/* =========================================================
+   CONFETTI
+   ========================================================= */
+
+.confetti{
+
+  position:fixed;
+
+  top:-20px;
+
+  font-size:20px;
+
+  z-index:60;
+
+  pointer-events:none;
+
+  animation:
+    fall linear forwards;
+}
+
+
+@keyframes fall{
+
+  to{
+
+    transform:
+      translateY(110vh)
+      rotate(540deg);
+
+    opacity:.2;
+  }
+}
+
+
+/* =========================================================
+   THEME SELECTOR
+   ========================================================= */
+
+.theme-selector{
+
+  position:relative;
+
+  display:inline-block;
+}
+
+
+.theme-main-btn{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  gap:8px;
+
+  min-width:92px;
+}
+
+
+.theme-main-icon{
+
+  font-size:17px;
+
+  line-height:1;
+}
+
+
+.theme-chevron{
+
+  font-size:10px;
+
+  opacity:.7;
+
+  transition:
+    transform .25s ease;
+}
+
+
+.theme-selector.open .theme-chevron{
+
+  transform:rotate(180deg);
+}
+
+
+.theme-dropdown{
+
+  position:absolute;
+
+  top:calc(100% + 12px);
+
+  right:50%;
+
+  transform:
+    translateX(50%)
+    translateY(-8px)
+    scale(.97);
+
+  width:290px;
+
+  padding:10px;
+
+  opacity:0;
+
+  visibility:hidden;
+
+  pointer-events:none;
+
+  background:
+
+    linear-gradient(
+      145deg,
+      rgba(35,35,35,.97),
+      rgba(14,14,14,.99)
+    );
+
+  backdrop-filter:blur(20px);
+
+  -webkit-backdrop-filter:blur(20px);
+
+  border:1px solid rgba(255,255,255,.12);
+
+  border-radius:20px;
+
+  box-shadow:
+
+    0 24px 60px rgba(0,0,0,.55),
+
+    0 8px 24px rgba(0,0,0,.3),
+
+    inset 0 1px 0 rgba(255,255,255,.08);
+
+  z-index:100;
+
+  transition:
+
+    opacity .22s ease,
+    visibility .22s ease,
+    transform .22s cubic-bezier(.2,.8,.2,1);
+}
+
+
+.theme-dropdown.show{
+
+  opacity:1;
+
+  visibility:visible;
+
+  pointer-events:auto;
+
+  transform:
+    translateX(50%)
+    translateY(0)
+    scale(1);
+}
+
+
+.theme-dropdown::before{
+
+  content:"";
+
+  position:absolute;
+
+  top:-6px;
+
+  right:50%;
+
+  width:12px;
+
+  height:12px;
+
+  background:#252525;
+
+  border-left:1px solid rgba(255,255,255,.12);
+
+  border-top:1px solid rgba(255,255,255,.12);
+
+  transform:
+    translateX(50%)
+    rotate(45deg);
+}
+
+
+.theme-dropdown-header{
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:space-between;
+
+  padding:6px 8px 10px;
+
+  margin-bottom:4px;
+
+  color:#fff;
+}
+
+
+.theme-dropdown-title{
+
+  display:flex;
+
+  align-items:center;
+
+  gap:8px;
+
+  font-size:13px;
+
+  font-weight:800;
+}
+
+
+.theme-dropdown-title-icon{
+
+  width:28px;
+
+  height:28px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  border-radius:9px;
+
+  background:
+
+    linear-gradient(
+      135deg,
+      rgba(255,255,255,.15),
+      rgba(255,255,255,.05)
+    );
+
+  font-size:14px;
+}
+
+
+.theme-dropdown-subtitle{
+
+  font-size:9px;
+
+  color:rgba(255,255,255,.4);
+}
+
+
+.theme-option{
+
+  position:relative;
+
+  width:100%;
+
+  display:flex;
+
+  align-items:center;
+
+  gap:11px;
+
+  padding:9px;
+
+  margin:4px 0;
+
+  border:1px solid transparent;
+
+  border-radius:14px;
+
+  background:transparent;
+
+  color:#fff;
+
+  text-align:right;
+
+  cursor:pointer;
+
+  transition:
+
+    background .2s ease,
+    border-color .2s ease,
+    transform .15s ease;
+}
+
+
+.theme-option:hover{
+
+  background:rgba(255,255,255,.07);
+
+  border-color:rgba(255,255,255,.08);
+
+  transform:translateY(-1px);
+}
+
+
+.theme-option.active{
+
+  background:rgba(255,255,255,.09);
+
+  border-color:rgba(255,255,255,.16);
+
+  box-shadow:
+    inset 3px 0 0 var(--accent-bright);
+}
+
+
+.theme-preview{
+
+  position:relative;
+
+  flex:0 0 56px;
+
+  width:56px;
+
+  height:42px;
+
+  border-radius:11px;
+
+  overflow:hidden;
+
+  box-shadow:
+
+    inset 0 0 0 1px rgba(255,255,255,.16),
+
+    0 4px 10px rgba(0,0,0,.25);
+}
+
+
+.theme-preview.green{
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      #1b604a,
+      #0d3b2e 55%,
+      #081f19
+    );
+}
+
+
+.theme-preview.blue{
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      #245f83,
+      #0f2b4a 55%,
+      #071525
+    );
+}
+
+
+.theme-preview.gold{
+
+  background:
+    radial-gradient(
+      circle at 50% 0%,
+      #74591b,
+      #272014 55%,
+      #100d08
+    );
+}
+
+
+.preview-card{
+
+  position:absolute;
+
+  top:8px;
+
+  width:14px;
+
+  height:25px;
+
+  border-radius:3px;
+
+  background:
+    linear-gradient(
+      180deg,
+      #fff9ed,
+      #e9dcc1
+    );
+
+  box-shadow:
+    0 2px 5px rgba(0,0,0,.35);
+}
+
+
+.preview-card.one{
+
+  right:10px;
+
+  transform:rotate(5deg);
+}
+
+
+.preview-card.two{
+
+  right:21px;
+
+  top:6px;
+
+  transform:rotate(-4deg);
+}
+
+
+.preview-line{
+
+  position:absolute;
+
+  bottom:6px;
+
+  left:8px;
+
+  right:8px;
+
+  height:3px;
+
+  border-radius:99px;
+
+  background:rgba(255,255,255,.18);
+}
+
+
+.theme-option-info{
+
+  min-width:0;
+
+  flex:1;
+}
+
+
+.theme-option-name{
+
+  display:block;
+
+  font-size:12px;
+
+  font-weight:800;
+
+  margin-bottom:2px;
+
+  color:#fff;
+}
+
+
+.theme-option-desc{
+
+  display:block;
+
+  font-size:9px;
+
+  color:rgba(255,255,255,.43);
+
+  white-space:nowrap;
+
+  overflow:hidden;
+
+  text-overflow:ellipsis;
+}
+
+
+.theme-check{
+
+  width:24px;
+
+  height:24px;
+
+  display:flex;
+
+  align-items:center;
+
+  justify-content:center;
+
+  flex:0 0 24px;
+
+  border-radius:50%;
+
+  background:rgba(255,255,255,.07);
+
+  color:transparent;
+
+  font-size:12px;
+
+  transition:
+
+    background .2s ease,
+    color .2s ease,
+    transform .2s ease;
+}
+
+
+.theme-option.active .theme-check{
+
+  background:var(--accent-bright);
+
+  color:#111;
+
+  transform:scale(1.05);
+}
+
+
+.theme-dropdown-footer{
+
+  margin-top:7px;
+
+  padding:8px 8px 4px;
+
+  border-top:1px solid rgba(255,255,255,.07);
+
+  text-align:center;
+
+  font-size:8.5px;
+
+  color:rgba(255,255,255,.28);
+}
+
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+
+@media (max-width:520px){
+
+  h1{
+    font-size:42px;
+  }
+
+  .team-name{
+    font-size:16px;
+  }
+
+  .score-input{
+    font-size:17px;
+  }
+
+  .stat-num{
+    font-size:17px;
+  }
+
+  .theme-dropdown{
+    width:270px;
+  }
+}
+
+
+@media (max-width:360px){
+
+  .theme-dropdown{
+    width:255px;
+  }
+
+  .theme-preview{
+    flex-basis:50px;
+    width:50px;
+  }
+}
+
+
+@media (prefers-reduced-motion:reduce){
+
+  .hand-row{
+    animation:none;
+    opacity:1;
+    transform:none;
+  }
+
+  .hand-row.shelem .cell.filled{
+    animation:none;
+  }
+
+  .win-card,
+  .confirm-card{
+    animation:none;
+  }
+
+  .theme-dropdown,
+  .theme-option,
+  .theme-check{
+    transition:none;
+  }
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="suits-bg">
+
+  <span style="top:6%;left:4%;">♠</span>
+
+  <span style="top:70%;left:8%;">♥</span>
+
+  <span style="top:22%;left:88%;">♦</span>
+
+  <span style="top:80%;left:85%;">♣</span>
+
+  <span style="top:45%;left:2%;">♣</span>
+
+  <span style="top:55%;left:94%;">♠</span>
+
+</div>
+
+
+<div class="wrap">
+
+<header>
+
+  <div class="logo-row">
+
+    <span class="suit spade">♠</span>
+
+    <span class="suit heart">♥</span>
+
+    <h1>مارک</h1>
+
+    <span class="suit diamond">♦</span>
+
+    <span class="suit club">♣</span>
+
+  </div>
+
+</header>
+
+
+<div class="top-controls">
+
+  <button
+    class="btn"
+    id="newGameBtn"
+  >
+    🔄 بازی جدید
+  </button>
+
+
+  <!-- =====================================================
+       PROFESSIONAL THEME SELECTOR
+       ===================================================== -->
+
+  <div
+    class="theme-selector"
+    id="themeSelector"
+  >
+
+    <button
+      class="btn theme-main-btn"
+      id="themeBtn"
+      type="button"
+      aria-haspopup="true"
+      aria-expanded="false"
+    >
+
+      <span class="theme-main-icon">
+        🎨
+      </span>
+
+      <span>
+        تم
+      </span>
+
+      <span class="theme-chevron">
+        ▼
+      </span>
+
+    </button>
+
+
+    <div
+      class="theme-dropdown"
+      id="themeDropdown"
+      role="menu"
+    >
+
+      <div class="theme-dropdown-header">
+
+        <div>
+
+          <div class="theme-dropdown-title">
+
+            <div class="theme-dropdown-title-icon">
+              🎨
+            </div>
+
+            <div>
+              <div>
+                انتخاب ظاهر
+              </div>
+
+              <div class="theme-dropdown-subtitle">
+                پوسته مورد علاقه‌ات را انتخاب کن
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+
+      <!-- GREEN -->
+
+      <button
+        class="theme-option"
+        type="button"
+        data-theme="default"
+        role="menuitem"
+      >
+
+        <div class="theme-preview green">
+
+          <div class="preview-card one"></div>
+
+          <div class="preview-card two"></div>
+
+          <div class="preview-line"></div>
+
+        </div>
+
+
+        <div class="theme-option-info">
+
+          <span class="theme-option-name">
+            سبز کلاسیک
+          </span>
+
+          <span class="theme-option-desc">
+            حس میز بازی سنتی و اصیل
+          </span>
+
+        </div>
+
+
+        <div class="theme-check">
+          ✓
+        </div>
+
+      </button>
+
+
+      <!-- BLUE -->
+
+      <button
+        class="theme-option"
+        type="button"
+        data-theme="blue"
+        role="menuitem"
+      >
+
+        <div class="theme-preview blue">
+
+          <div class="preview-card one"></div>
+
+          <div class="preview-card two"></div>
+
+          <div class="preview-line"></div>
+
+        </div>
+
+
+        <div class="theme-option-info">
+
+          <span class="theme-option-name">
+            آبی مدرن
+          </span>
+
+          <span class="theme-option-desc">
+            مدرن، خنک و تکنولوژیک
+          </span>
+
+        </div>
+
+
+        <div class="theme-check">
+          ✓
+        </div>
+
+      </button>
+
+
+      <!-- GOLD -->
+
+      <button
+        class="theme-option"
+        type="button"
+        data-theme="gold"
+        role="menuitem"
+      >
+
+        <div class="theme-preview gold">
+
+          <div class="preview-card one"></div>
+
+          <div class="preview-card two"></div>
+
+          <div class="preview-line"></div>
+
+        </div>
+
+
+        <div class="theme-option-info">
+
+          <span class="theme-option-name">
+            طلایی مشکی
+          </span>
+
+          <span class="theme-option-desc">
+            لوکس، تاریک و پریمیوم
+          </span>
+
+        </div>
+
+
+        <div class="theme-check">
+          ✓
+        </div>
+
+      </button>
+
+
+      <div class="theme-dropdown-footer">
+
+        انتخاب تم به‌صورت خودکار ذخیره می‌شود
+
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     GAME BOARD
+     ========================================================= -->
+
+<div class="board">
+
+  <div class="board-inner">
+
+
+    <div class="team-headers">
+
+
+      <div
+        class="team-head"
+        id="head1"
+      >
+
+        <div class="team-stats">
+
+          <div class="stat-pill">
+
+            <span class="stat-cap">
+              دست
+            </span>
+
+            <span
+              class="stat-num"
+              id="hands1"
+            >
+              0
+              <span class="paren">(0)</span>
+            </span>
+
+          </div>
+
+
+          <div class="stat-pill">
+
+            <span class="stat-cap">
+              امتیاز
+            </span>
+
+            <span
+              class="stat-num"
+              id="score1"
+            >
+              0
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <input
+          class="team-name"
+          id="name1"
+          
+          maxlength="20"
+          placeholder="تیم اول"
+        >
+
+      </div>
+
+
+      <div class="read-head">
+        خوانده
+      </div>
+
+
+      <div
+        class="team-head"
+        id="head2"
+      >
+
+        <div class="team-stats">
+
+          <div class="stat-pill">
+
+            <span class="stat-cap">
+              دست
+            </span>
+
+            <span
+              class="stat-num"
+              id="hands2"
+            >
+              0
+              <span class="paren">(0)</span>
+            </span>
+
+          </div>
+
+
+          <div class="stat-pill">
+
+            <span class="stat-cap">
+              امتیاز
+            </span>
+
+            <span
+              class="stat-num"
+              id="score2"
+            >
+              0
+            </span>
+
+          </div>
+
+        </div>
+
+
+        <input
+          class="team-name"
+          id="name2"
+          
+          maxlength="20"
+          placeholder="تیم دوم"
+        >
+
+      </div>
+
+    </div>
+
+
+    <div
+      class="hands"
+      id="hands"
+    ></div>
+
+
+  </div>
+
+</div>
+
+</div>
+
+
+<!-- =========================================================
+     WIN MODAL
+     ========================================================= -->
+
+<div
+  class="overlay"
+  id="overlay"
+>
+
+  <div class="win-card">
+
+    <div class="win-suits">
+      ♠ ♥ ♦ ♣
+    </div>
+
+    <h2>
+      برنده شد!
+    </h2>
+
+    <div
+      class="win-name"
+      id="winName"
+    >
+      —
+    </div>
+
+    <div
+      class="win-score"
+      id="winScore"
+    >
+      —
+    </div>
+
+    <div class="stack-btns">
+
+      <button
+        class="btn"
+        id="winResetBtn"
+      >
+        شروع بازی جدید
+      </button>
+
+      <button
+        class="btn danger"
+        id="winEditBtn"
+      >
+        ✏️ ویرایش امتیازها
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     CONFIRM MODAL
+     ========================================================= -->
+
+<div
+  class="overlay"
+  id="confirmOverlay"
+>
+
+  <div class="confirm-card">
+
+    <h2>
+      بازی جدید؟
+    </h2>
+
+    <p>
+      با این کار همه‌ی امتیازهای ثبت‌شده پاک می‌شن و جدول از نو شروع می‌شه.
+      <br>
+      مطمئنی؟
+    </p>
+
+    <div class="row-btns">
+
+      <button
+        class="btn danger"
+        id="confirmYes"
+      >
+        بله، شروع کن
+      </button>
+
+      <button
+        class="btn"
+        id="confirmNo"
+      >
+        نه، ادامه بده
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<script>
+
+(function(){
+
+
+/* =========================================================
+   GAME CONSTANTS
+   ========================================================= */
+
+const TARGET = 1100;
+
+const HAND_TOTAL = 165;
+
+
+/* =========================================================
+   DOM
+   ========================================================= */
+
+const handsEl =
+  document.getElementById('hands');
+
+const name1 =
+  document.getElementById('name1');
+
+const name2 =
+  document.getElementById('name2');
+
+const hands1El =
+  document.getElementById('hands1');
+
+const hands2El =
+  document.getElementById('hands2');
+
+const score1El =
+  document.getElementById('score1');
+
+const score2El =
+  document.getElementById('score2');
+
+const head1 =
+  document.getElementById('head1');
+
+const head2 =
+  document.getElementById('head2');
+
+const overlay =
+  document.getElementById('overlay');
+
+const winName =
+  document.getElementById('winName');
+
+const winScore =
+  document.getElementById('winScore');
+
+const confirmOverlay =
+  document.getElementById('confirmOverlay');
+
+
+/* =========================================================
+   GAME STATE
+   ========================================================= */
+
+let rows = [];
+
+let gameOver = false;
+
+let rowCounter = 0;
+
+let pendingConfirmAction = null;
+
+
+/* =========================================================
+   ADD ROW
+   ========================================================= */
+
+function addRow(){
+
+  if(gameOver) return;
+
+  rowCounter++;
+
+  const row = {
+
+    id:rowCounter,
+
+    v1:null,
+
+    v2:null,
+
+    shelem:null
+
+  };
+
+  rows.push(row);
+
+  renderRow(row);
+
+}
+
+
+/* =========================================================
+   RENDER ROW
+   ========================================================= */
+
+function renderRow(row){
+
+  const rowEl =
+    document.createElement('div');
+
+  rowEl.className =
+    'hand-row';
+
+  rowEl.dataset.id =
+    row.id;
+
+
+  rowEl.innerHTML = `
+
+    <div class="hand-index">
+      دست ${row.id}
+    </div>
+
+    <div class="cell c1">
+
+      <input
+        type="number"
+        inputmode="numeric"
+        class="score-input in1"
+        min="0"
+        max="330"
+        placeholder="0-165"
+      >
+
+    </div>
+
+    <div class="cell read-cell">
+
+      <input
+        type="number"
+        inputmode="numeric"
+        class="score-input read-input"
+        min="85"
+        max="165"
+        placeholder="85-165"
+      >
+
+    </div>
+
+    <div class="cell c2">
+
+      <input
+        type="number"
+        inputmode="numeric"
+        class="score-input in2"
+        min="0"
+        max="330"
+        placeholder="0-165"
+      >
+
+    </div>
+
+  `;
+
+
+  handsEl.appendChild(rowEl);
+
+
+  const in1 =
+    rowEl.querySelector('.in1');
+
+  const in2 =
+    rowEl.querySelector('.in2');
+
+
+  in1.addEventListener(
+    'input',
+    () =>
+      handleScoreInput(
+        row,
+        rowEl,
+        1,
+        in1,
+        in2
+      )
+  );
+
+
+  in2.addEventListener(
+    'input',
+    () =>
+      handleScoreInput(
+        row,
+        rowEl,
+        2,
+        in2,
+        in1
+      )
+  );
+
+
+  if(gameOver){
+
+    in1.disabled = true;
+
+    in2.disabled = true;
+
+    rowEl
+      .querySelector('.read-input')
+      .disabled = true;
+
+  }
+
+}
+
+
+/* =========================================================
+   SCORE INPUT
+   ========================================================= */
+
+function handleScoreInput(
+  row,
+  rowEl,
+  who,
+  selfInput,
+  otherInput
+){
+
+  let raw =
+    selfInput.value;
+
+
+  if(raw === ''){
+
+    row.v1 = null;
+
+    row.v2 = null;
+
+    row.shelem = null;
+
+    otherInput.value = '';
+
+    updateRowVisual(
+      row,
+      rowEl
+    );
+
+    updateTotals();
+
+    return;
+
+  }
+
+
+  let val =
+    parseInt(raw,10);
+
+
+  if(isNaN(val)) return;
+
+
+  if(val < 0)
+    val = 0;
+
+
+  if(val > 165)
+    val = 165;
+
+
+  if(val === 165){
+
+    if(who === 1){
+
+      row.v1 = 330;
+
+      row.v2 = 0;
+
+      row.shelem = 1;
+
+    }else{
+
+      row.v2 = 330;
+
+      row.v1 = 0;
+
+      row.shelem = 2;
+
+    }
+
+
+    selfInput.value = 330;
+
+    otherInput.value = 0;
+
+  }else{
+
+    row.shelem = null;
+
+    const rest =
+      HAND_TOTAL - val;
+
+
+    if(who === 1){
+
+      row.v1 = val;
+
+      row.v2 = rest;
+
+    }else{
+
+      row.v2 = val;
+
+      row.v1 = rest;
+
+    }
+
+
+    selfInput.value = val;
+
+    otherInput.value = rest;
+
+  }
+
+
+  updateRowVisual(
+    row,
+    rowEl
+  );
+
+  updateTotals();
+
+  maybeAddNextRow();
+
+}
+
+
+/* =========================================================
+   UPDATE ROW
+   ========================================================= */
+
+function updateRowVisual(
+  row,
+  rowEl
+){
+
+  const c1 =
+    rowEl.querySelector('.c1');
+
+  const c2 =
+    rowEl.querySelector('.c2');
+
+
+  c1.classList.toggle(
+    'filled',
+    row.v1 !== null
+  );
+
+
+  c2.classList.toggle(
+    'filled',
+    row.v2 !== null
+  );
+
+
+  c1.classList.toggle(
+    'zero',
+    row.v1 === 0
+  );
+
+
+  c2.classList.toggle(
+    'zero',
+    row.v2 === 0
+  );
+
+
+  rowEl.classList.toggle(
+    'shelem',
+    !!row.shelem
+  );
+
+
+  let tag =
+    rowEl.querySelector(
+      '.shelem-tag'
+    );
+
+
+  if(row.shelem){
+
+    if(!tag){
+
+      tag =
+        document.createElement(
+          'div'
+        );
+
+      tag.className =
+        'shelem-tag';
+
+      tag.textContent =
+        'شلم!';
+
+      rowEl.appendChild(tag);
+
+    }
+
+  }else if(tag){
+
+    tag.remove();
+
+  }
+
+}
+
+
+/* =========================================================
+   NEXT ROW
+   ========================================================= */
+
+function maybeAddNextRow(){
+
+  const last =
+    rows[rows.length - 1];
+
+
+  if(
+    last.v1 !== null &&
+    last.v2 !== null &&
+    !gameOver
+  ){
+
+    addRow();
+
+  }
+
+}
+
+
+/* =========================================================
+   HAND DISPLAY
+   ========================================================= */
+
+function handsDisplay(total){
+
+  const n =
+    Math.floor(
+      total / HAND_TOTAL
+    );
+
+  const rem =
+    total % HAND_TOTAL;
+
+
+  return (
+
+    n +
+
+    ' <span class="paren">(' +
+
+    rem +
+
+    ')</span>'
+
+  );
+
+}
+
+
+/* =========================================================
+   TOTALS
+   ========================================================= */
+
+function updateTotals(){
+
+  let t1 = 0;
+
+  let t2 = 0;
+
+
+  rows.forEach(r => {
+
+    if(
+      r.v1 !== null &&
+      r.v2 !== null
+    ){
+
+      t1 += r.v1;
+
+      t2 += r.v2;
+
+    }
+
+  });
+
+
+  score1El.textContent =
+    t1;
+
+  score2El.textContent =
+    t2;
+
+
+  hands1El.innerHTML =
+    handsDisplay(t1);
+
+  hands2El.innerHTML =
+    handsDisplay(t2);
+
+
+  head1.classList.toggle(
+    'leading',
+    t1 > t2
+  );
+
+
+  head2.classList.toggle(
+    'leading',
+    t2 > t1
+  );
+
+
+  if(
+    !gameOver &&
+    (
+      t1 >= TARGET ||
+      t2 >= TARGET
+    )
+  ){
+
+    endGame(
+      t1 >= TARGET ? 1 : 2,
+      t1,
+      t2
+    );
+
+  }
+
+}
+
+
+/* =========================================================
+   END GAME
+   ========================================================= */
+
+function endGame(
+  winner,
+  t1,
+  t2
+){
+
+  gameOver = true;
+
+
+  document
+    .querySelectorAll(
+      '.score-input'
+    )
+    .forEach(inp => {
+
+      inp.disabled = true;
+
+    });
+
+
+  const wName =
+    winner === 1
+
+      ? (
+          name1.value.trim() ||
+          'تیم اول'
+        )
+
+      : (
+          name2.value.trim() ||
+          'تیم دوم'
+        );
+
+
+  const wScore =
+    winner === 1
+      ? t1
+      : t2;
+
+
+  const lScore =
+    winner === 1
+      ? t2
+      : t1;
+
+
+  winName.textContent =
+    wName +
+    ' برنده شد 🎉';
+
+
+  winScore.textContent =
+    wScore +
+    ' - ' +
+    lScore;
+
+
+  overlay.classList.add(
+    'show'
+  );
+
+
+  launchConfetti();
+
+}
+
+
+/* =========================================================
+   CONFETTI
+   ========================================================= */
+
+function launchConfetti(){
+
+  const suits =
+    ['♠','♥','♦','♣'];
+
+  const colors =
+    [
+      '#ffd85e',
+      '#c1443a',
+      '#f3ead9',
+      '#d4af37'
+    ];
+
+
+  for(
+    let i = 0;
+    i < 60;
+    i++
+  ){
+
+    setTimeout(() => {
+
+      const el =
+        document.createElement(
+          'div'
+        );
+
+
+      el.className =
+        'confetti';
+
+
+      el.textContent =
+        suits[
+          Math.floor(
+            Math.random() *
+            suits.length
+          )
+        ];
+
+
+      el.style.left =
+        Math.random() *
+        100 +
+        'vw';
+
+
+      el.style.color =
+        colors[
+          Math.floor(
+            Math.random() *
+            colors.length
+          )
+        ];
+
+
+      el.style.animationDuration =
+        (
+          2.2 +
+          Math.random() * 1.8
+        ) +
+        's';
+
+
+      el.style.fontSize =
+        (
+          14 +
+          Math.random() * 18
+        ) +
+        'px';
+
+
+      document.body.appendChild(el);
+
+
+      setTimeout(
+        () => el.remove(),
+        4200
+      );
+
+
+    },i * 40);
+
+  }
+
+}
+
+
+/* =========================================================
+   RESET
+   ========================================================= */
+
+function resetGame(){
+
+  rows = [];
+
+  rowCounter = 0;
+
+  gameOver = false;
+
+  handsEl.innerHTML = '';
+
+  name1.value =
+    'تیم اول';
+
+  name2.value =
+    'تیم دوم';
+
+  overlay.classList.remove(
+    'show'
+  );
+
+  head1.classList.remove(
+    'leading'
+  );
+
+  head2.classList.remove(
+    'leading'
+  );
+
+  addRow();
+
+  updateTotals();
+
+}
+
+
+/* =========================================================
+   CONFIRM
+   ========================================================= */
+
+function openConfirm(action){
+
+  pendingConfirmAction =
+    action;
+
+  confirmOverlay.classList.add(
+    'show'
+  );
+
+}
+
+
+function closeConfirm(){
+
+  confirmOverlay.classList.remove(
+    'show'
+  );
+
+  pendingConfirmAction =
+    null;
+
+}
+
+
+/* =========================================================
+   BUTTON EVENTS
+   ========================================================= */
+
+document
+  .getElementById('newGameBtn')
+  .addEventListener(
+    'click',
+    () => {
+
+      openConfirm(
+        resetGame
+      );
+
+    }
+  );
+
+
+document
+  .getElementById('confirmYes')
+  .addEventListener(
+    'click',
+    () => {
+
+      const action =
+        pendingConfirmAction;
+
+      closeConfirm();
+
+      if(action)
+        action();
+
+    }
+  );
+
+
+document
+  .getElementById('confirmNo')
+  .addEventListener(
+    'click',
+    closeConfirm
+  );
+
+
+document
+  .getElementById('winResetBtn')
+  .addEventListener(
+    'click',
+    () => {
+
+      overlay.classList.remove(
+        'show'
+      );
+
+      resetGame();
+
+    }
+  );
+
+
+document
+  .getElementById('winEditBtn')
+  .addEventListener(
+    'click',
+    () => {
+
+      overlay.classList.remove(
+        'show'
+      );
+
+      gameOver = false;
+
+
+      document
+        .querySelectorAll(
+          '.score-input'
+        )
+        .forEach(inp => {
+
+          inp.disabled = false;
+
+        });
+
+    }
+  );
+
+
+/* =========================================================
+   THEME SYSTEM
+   ========================================================= */
+
+const themeBtn =
+  document.getElementById(
+    'themeBtn'
+  );
+
+
+const themeDropdown =
+  document.getElementById(
+    'themeDropdown'
+  );
+
+
+const themeSelector =
+  document.getElementById(
+    'themeSelector'
+  );
+
+
+const themeItems =
+  themeDropdown.querySelectorAll(
+    '.theme-option'
+  );
+
+
+const THEME_STORAGE_KEY =
+  'mark-score-theme';
+
+
+/* =========================================================
+   APPLY THEME
+   ========================================================= */
+
+function applyTheme(theme){
+
+  if(
+    theme === 'default'
+  ){
+
+    document.documentElement
+      .removeAttribute(
+        'data-theme'
+      );
+
+  }else{
+
+    document.documentElement
+      .setAttribute(
+        'data-theme',
+        theme
+      );
+
+  }
+
+
+  themeItems.forEach(
+    item => {
+
+      const itemTheme =
+        item.dataset.theme;
+
+
+      const active =
+        itemTheme === theme;
+
+
+      item.classList.toggle(
+        'active',
+        active
+      );
+
+
+      item.setAttribute(
+        'aria-current',
+        active
+          ? 'true'
+          : 'false'
+      );
+
+    }
+  );
+
+
+  localStorage.setItem(
+    THEME_STORAGE_KEY,
+    theme
+  );
+
+}
+
+
+/* =========================================================
+   OPEN THEME MENU
+   ========================================================= */
+
+function openThemeMenu(){
+
+  themeDropdown.classList.add(
+    'show'
+  );
+
+  themeSelector.classList.add(
+    'open'
+  );
+
+  themeBtn.setAttribute(
+    'aria-expanded',
+    'true'
+  );
+
+}
+
+
+/* =========================================================
+   CLOSE THEME MENU
+   ========================================================= */
+
+function closeThemeMenu(){
+
+  themeDropdown.classList.remove(
+    'show'
+  );
+
+  themeSelector.classList.remove(
+    'open'
+  );
+
+  themeBtn.setAttribute(
+    'aria-expanded',
+    'false'
+  );
+
+}
+
+
+/* =========================================================
+   TOGGLE
+   ========================================================= */
+
+function toggleThemeMenu(){
+
+  if(
+    themeDropdown.classList.contains(
+      'show'
+    )
+  ){
+
+    closeThemeMenu();
+
+  }else{
+
+    openThemeMenu();
+
+  }
+
+}
+
+
+/* =========================================================
+   THEME BUTTON
+   ========================================================= */
+
+themeBtn.addEventListener(
+  'click',
+  event => {
+
+    event.stopPropagation();
+
+    toggleThemeMenu();
+
+  }
+);
+
+
+/* =========================================================
+   DROPDOWN CLICK
+   ========================================================= */
+
+themeDropdown.addEventListener(
+  'click',
+  event => {
+
+    event.stopPropagation();
+
+  }
+);
+
+
+/* =========================================================
+   OUTSIDE CLICK
+   ========================================================= */
+
+document.addEventListener(
+  'click',
+  () => {
+
+    closeThemeMenu();
+
+  }
+);
+
+
+/* =========================================================
+   SELECT THEME
+   ========================================================= */
+
+themeItems.forEach(
+  item => {
+
+    item.addEventListener(
+      'click',
+      () => {
+
+        const theme =
+          item.dataset.theme;
+
+
+        applyTheme(theme);
+
+        closeThemeMenu();
+
+      }
+    );
+
+  }
+);
+
+
+/* =========================================================
+   ESCAPE
+   ========================================================= */
+
+document.addEventListener(
+  'keydown',
+  event => {
+
+    if(
+      event.key === 'Escape'
+    ){
+
+      closeThemeMenu();
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   LOAD SAVED THEME
+   ========================================================= */
+
+let savedTheme =
+  localStorage.getItem(
+    THEME_STORAGE_KEY
+  );
+
+
+if(
+  savedTheme !== 'default' &&
+  savedTheme !== 'blue' &&
+  savedTheme !== 'gold'
+){
+
+  savedTheme =
+    'default';
+
+}
+
+
+applyTheme(
+  savedTheme
+);
+
+
+/* =========================================================
+   INIT
+   ========================================================= */
+
+addRow();
+
+updateTotals();
+
+
+})();
+
+</script>
+
+</body>
+</html>
