@@ -3227,8 +3227,19 @@ document
 
 
 /* =========================================================
+   INIT GAME BEFORE OPTIONAL THEME FEATURES
+   ========================================================= */
+
+addRow();
+
+updateTotals();
+
+
+/* =========================================================
    THEME SYSTEM
    ========================================================= */
+
+try {
 
 const themeBtn =
   document.getElementById(
@@ -3503,14 +3514,12 @@ applyTheme(
   savedTheme
 );
 
+} catch(error) {
 
-/* =========================================================
-   INIT
-   ========================================================= */
+  // Theme storage or theme controls must never prevent the score board from loading.
+  console.warn('Theme initialization skipped:', error);
 
-addRow();
-
-updateTotals();
+}
 
 
 })();
