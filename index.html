@@ -2401,7 +2401,7 @@ h1{
 
 const TARGET = 1100;
 
-const HAND_TOTAL = 165;
+const HAND_TOTAL = 330;
 
 
 /* =========================================================
@@ -2512,7 +2512,7 @@ function renderRow(row){
       <input
         type="text"
         class="hand-name"
-        value="دست ${row.id}"
+        placeholder="دست ${row.id}"
         maxlength="24"
         aria-label="نام دست ${row.id}"
       >
@@ -2525,8 +2525,8 @@ function renderRow(row){
         inputmode="numeric"
         class="score-input in1"
         min="0"
-        max="165"
-        placeholder="0-165"
+        max="330"
+        placeholder="0-330"
       >
 
     </div>
@@ -2538,8 +2538,8 @@ function renderRow(row){
         inputmode="numeric"
         class="score-input read-input"
         min="85"
-        max="165"
-        placeholder="85-165"
+        max="330"
+        placeholder="165-330"
       >
 
     </div>
@@ -2660,32 +2660,32 @@ function handleScoreInput(
     val = 0;
 
 
-  if(val > 165)
-    val = 165;
+  if(val > HAND_TOTAL)
+    val = HAND_TOTAL;
 
 
-  if(val === 165){
+  if(val === HAND_TOTAL){
 
     if(who === 1){
 
-      row.v1 = 165;
+      row.v1 = HAND_TOTAL;
 
       row.v2 = 0;
 
-      row.shelem = null;
+      row.shelem = 1;
 
     }else{
 
-      row.v2 = 165;
+      row.v2 = HAND_TOTAL;
 
       row.v1 = 0;
 
-      row.shelem = null;
+      row.shelem = 2;
 
     }
 
 
-    selfInput.value = 165;
+    selfInput.value = HAND_TOTAL;
 
     otherInput.value = 0;
 
