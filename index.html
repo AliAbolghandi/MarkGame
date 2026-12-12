@@ -2401,7 +2401,9 @@ h1{
 
 const TARGET = 1100;
 
-const HAND_TOTAL = 330;
+const HAND_TOTAL = 165;
+
+const SHELEM_SCORE = 330;
 
 
 /* =========================================================
@@ -2526,7 +2528,7 @@ function renderRow(row){
         class="score-input in1"
         min="0"
         max="330"
-        placeholder="0-330"
+        placeholder="0-165 یا 330"
       >
 
     </div>
@@ -2551,8 +2553,8 @@ function renderRow(row){
         inputmode="numeric"
         class="score-input in2"
         min="0"
-        max="165"
-        placeholder="0-165"
+        max="330"
+        placeholder="0-165 یا 330"
       >
 
     </div>
@@ -2660,11 +2662,14 @@ function handleScoreInput(
     val = 0;
 
 
-  if(val > HAND_TOTAL)
+  if(val > SHELEM_SCORE)
+    val = SHELEM_SCORE;
+
+  if(val > HAND_TOTAL && val !== SHELEM_SCORE)
     val = HAND_TOTAL;
 
 
-  if(val === HAND_TOTAL){
+  if(val === SHELEM_SCORE){
 
     if(who === 1){
 
