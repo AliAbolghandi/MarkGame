@@ -1,5 +1,5 @@
-const CACHE_NAME = 'markgame-pwa-v1';
-const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg'];
+const CACHE_NAME = 'markgame-pwa-v2';
+const APP_SHELL = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icons/markgame-192.jpg'];
 
 self.addEventListener('install', event => {
   event.waitUntil(
